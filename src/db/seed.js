@@ -12,9 +12,11 @@ function seed() {
     return;
   }
 
-  const userId = uuidv4();
-  const orgId = uuidv4();
-  const projectId = uuidv4();
+  // Use hardcoded UUIDs so that if Vercel spins up multiple stateless containers, 
+  // the seeded admin user always has the exact same ID, keeping JWTs valid across instances.
+  const userId = '950f3325-e152-45e6-a9fe-8f6182a6635e';
+  const orgId = '75d1f1c8-8df0-4b2e-a578-831412b1d30f';
+  const projectId = 'b45c2299-1a93-4a11-b0db-6a7f0581452e';
   const passwordHash = bcrypt.hashSync('admin123', 10);
 
   const seedData = db.transaction(() => {
