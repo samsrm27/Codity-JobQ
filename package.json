@@ -1,0 +1,21 @@
+{
+  "name": "codity-jobq",
+  "version": "1.0.0",
+  "description": "Distributed Job Scheduling Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^10.0.0",
+    "ws": "^8.18.0",
+    "node-cron": "^3.0.3"
+  }
+}
