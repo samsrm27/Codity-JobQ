@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: codity-jobq
+    env: docker
+    plan: free
+    dockerCommand: npm start
+    disk:
+      name: codity-data
+      mountPath: /usr/src/app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: DB_PATH
+        value: /usr/src/app/data/jobq.db
+      - key: JWT_SECRET
+        generateValue: true
