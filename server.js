@@ -103,25 +103,27 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start server
-server.listen(config.PORT, () => {
-  console.log(`\n🚀 Codity JobQ Server running on http://localhost:${config.PORT}`);
-  console.log(`📊 Dashboard: http://localhost:${config.PORT}`);
-  console.log(`🔌 WebSocket: ws://localhost:${config.PORT}/ws`);
-  console.log(`📡 API: http://localhost:${config.PORT}/api\n`);
-  
-  // Start worker manager
-  const { WorkerManager } = require('./src/worker/workerManager');
-  const workerManager = new WorkerManager(config.WORKER_COUNT);
-  global.workerManager = workerManager;
-  workerManager.start();
-  
-  // Start job scheduler
-  const { JobScheduler } = require('./src/services/jobScheduler');
-  const scheduler = new JobScheduler();
-  global.jobScheduler = scheduler;
-  scheduler.start();
-});
+// Start server only if run directly (not imported as a module by Vercel)
+if (require.main === module) {
+  server.listen(config.PORT, () => {
+    console.log(`\n🚀 Codity JobQ Server running on http://localhost:${config.PORT}`);
+    console.log(`📊 Dashboard: http://localhost:${config.PORT}`);
+    console.log(`🔌 WebSocket: ws://localhost:${config.PORT}/ws`);
+    console.log(`📡 API: http://localhost:${config.PORT}/api\n`);
+    
+    // Start worker manager
+    const { WorkerManager } = require('./src/worker/workerManager');
+    const workerManager = new WorkerManager(config.WORKER_COUNT);
+    global.workerManager = workerManager;
+    workerManager.start();
+    
+    // Start job scheduler
+    const { JobScheduler } = require('./src/services/jobScheduler');
+    const scheduler = new JobScheduler();
+    global.jobScheduler = scheduler;
+    scheduler.start();
+  });
+}
 
 // Graceful shutdown
 function gracefulShutdown(signal) {
